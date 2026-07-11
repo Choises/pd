@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>𝕸𝖚𝖘ἱ𝖈💕𝕮𝖍𝖔ἱ𝖈𝖊𝖘</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lucida:wght@400;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --body-top: #dcdcdc; --body-mid: #a8a8a8; --body-bot: #606060;
+            --body-shine: rgba(255,255,255,0.18); --body-dark: rgba(0,0,0,0.55);
+            --border-c: rgba(255,255,255,0.25);
+        }
+        [data-c="black"] { --body-top: #3a3a3a; --body-mid: #161616; --body-bot: #020202; --body-dark: rgba(0,0,0,0.8); }
+        [data-c="blue"] { --body-top: #6fb3e8; --body-mid: #2a72c3; --body-bot: #0d3a7a; }
+        [data-c="red"] { --body-top: #e87070; --body-mid: #c01818; --body-bot: #5a0000; }
+        [data-c="green"] { --body-top: #70c870; --body-mid: #1a881a; --body-bot: #064006; }
+        [data-c="pink"] { --body-top: #f9a8d4; --body-mid: #ec4899; --body-bot: #831843; }
+        [data-c="purple"] { --body-top: #c084fc; --body-mid: #7c3aed; --body-bot: #2e1065; }
+
+        /* FULL RESPONSIVE BROWSER ΚΛΕΙΔΩΜΑ ΧΩΡΙΣ ΜΠΑΡΕΣ */
+                /* FULL RESPONSIVE BROWSER ΚΛΕΙΔΩΜΑ ΧΩΡΙΣ ΜΠΑΡΕΣ */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+
+
+        /* 
+           RESPONSIVE IPOD CONTAINER (Αλλαγή 2)
+           Προσαρμόζεται αυτόματα σε Full Screen και "Επαναφορά Κάτω"
+        */
+        .ipod {
+            position: relative; 
+            width: 95vw; 
+            max-width: 480px; 
+            padding: 20px;
+            background: linear-gradient(180deg, var(--body-top) 0%, var(--body-mid) 20%, var(--body-mid) 80%, var(--body-bot) 100%);
+            border-radius: 46px; border: 1px solid var(--border-c);
+            box-shadow: inset 0 7px 16px var(--body-shine), inset 0 -9px 20px var(--body-dark), 0 28px 60px rgba(0,0,0,0.55);
+            display: flex; flex-direction: column; gap: 12px; transition: all .45s ease;
+            box-sizing: border-box;
+        }
+
+        /* MEDIA QUERY: Αν η οθόνη μικρύνει υπερβολικά σε ύψος, μικραίνει αυτόματα όλο το iPod για να μην κρύβονται τα κουμπιά */
+        @media (max-height: 580px) {
+            .ipod { transform: scale(0.85); transform-origin: center center; }
+        }
+        @media (max-height: 480px) {
+            .ipod { transform: scale(0.72); transform-origin: center center; }
+        }
+
+        .top-bar { height: 55px; border: 1px solid rgba(0,0,0,0.3); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 0 12px; }
+        .top-bar-gif { width: 40px; height: 40px; object-fit: contain; }
+        .top-bar-title { color: #fff; font-size: 1.2rem; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); letter-spacing: 1px; white-space: nowrap; }
+
+        /* ΜΕΣΑΙΑ ΠΕΡΙΟΧΗ: Διαμορφώθηκε για 3 στήλες (Αλλαγή 3) */
+        .middle-section { display: flex; gap: 10px; height: 280px; align-items: center; }
+        
+        .side-slot-left, .side-slot-right { 
+            flex: 1.2; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 8px; 
+        }
+        
+        #album-art { width: 110px; height: 110px; border: 2px solid #000; border-radius: 12px; object-fit: cover; background-color: #222; }
+
+        .vu-meter { position: relative; width: 110px; height: 55px; border: 2px solid #000; border-radius: 5px; background: #111; overflow: hidden; background-image: url('https://i.imgur.com/cBXsvc1.png'); background-size: contain; background-repeat: no-repeat; }
+        .needle { position: absolute; bottom: -5px; left: 50%; width: 2px; height: 48px; background: #ff0000; transform-origin: bottom center; transform: rotate(-58deg); transition: transform 0.1s ease-out; }
+
+        /* ΜΙΚΡΥΝΣΗ ΚΕΝΤΡΙΚΗΣ ΟΘΟΝΗΣ ΓΙΑ ΝΑ ΧΩΡΕΣΟΥΝ ΤΑ ΔΥΟ ΜΕΤΡΗΤΕΣ */
+        .main-screen { flex: 1.8; height: 210px; border: 3px solid #000; border-radius: 20px; display: flex; justify-content: center; align-items: center; background: #000; position: relative; overflow: hidden; }
+        #gif-display { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+
+        /* ΧΕΙΡΙΣΤΗΡΙΑ ΚΑΤΩ (Αφαιρέθηκε το block των listeners - Αλλαγή 1) */
+        .bottom-controls { height: 110px; border: 1px solid rgba(0,0,0,0.2); border-radius: 20px; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: rgba(0,0,0,0.15); padding: 0 10px; }
+        .control-block { text-align: center; min-width: 85px; flex: 1; }
+        .label { font-size: 8px; color: #111; font-weight: bold; text-transform: uppercase; margin-bottom: 2px; display: block; }
+        .value-text { font-size: 1.2rem; color: #000; font-weight: bold; line-height: 1.1; }
+        
+        .btn-toggle-main { width: 110px; padding: 12px; font-size: 0.85rem; font-weight: bold; border-radius: 30px; border: 1px solid rgba(255,255,255,0.3); background: linear-gradient(180deg, #444, #111); color: #fff; cursor: pointer; text-transform: uppercase; }
+
+        #horoscope-sign { font-size: 10px; font-weight: bold; color: #be185d; text-transform: uppercase; display: block; }
+        #horoscope-text { font-size: 9px; color: #19ed09; font-style: italic; line-height: 1.2; display: block; }
+
+                .marquee-footer { 
+            width: 100%; 
+            margin-top: 5px; 
+            height: 45px; 
+            border-radius: 10px; 
+            background: #000; 
+            overflow: hidden; 
+            border: 1px solid #00f5ff; 
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+            position: relative;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        #metadataIframe {
+            width: 600px;
+            height: 100px;
+            border: none;
+            position: absolute;
+            top: 24px; 
+            transform: scale(1.8); 
+            transform-origin: left center;
+            mix-blend-mode: screen;
+            filter: invert(1) sepia(1) saturate(8) hue-rotate(145deg)
+                    drop-shadow(0px 0px 3px #00f5ff) 
+                    drop-shadow(0px 0px 8px #00adb5); 
+            animation: marqueeEffect 12s linear infinite;
+        }
+
+        @keyframes marqueeEffect {
+            0% { left: 100%; }
+            100% { left: -120%; }
+        }
+
+
+        .color-picker { display: flex; gap: 8px; margin-top: 5px; justify-content: center; width: 100%; }
+        .dot { width: 18px; height: 18px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; transition: 0.2s; }
+        #weather-icon { width: 25px; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+<div class="ipod" id="ipodBody" data-tMjcxMDU0="">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <img src="https://xatimg.com/image/GKrvCKqdYfBD.gif" class="top-bar-gif">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="https://xatimg.com/image/TDqhlh9u1Lg6.png" class="top-bar-gif">
+            <div class="top-bar-title">CHOICES MUSIC</div>
+            <img src="https://xatimg.com/image/NoAsG8Io1in8.png" class="top-bar-gif">
+        </div>
+        <img src="https://xatimg.com/image/GKrvCKqdYfBD.gif" class="top-bar-gif">
+    </div>
+
+    <!-- MIDDLE SECTION (ΣΥΜΜΕΤΡΙΚΗ ΔΙΑΤΑΞΗ ΜΕ 2 VU METERS) -->
+    <div class="middle-section">
+        <!-- ΑΡΙΣΤΕΡΗ ΠΛΕΥΡΑ: Εικόνα + Αριστερό VU Meter -->
+        <div class="side-slot-left">
+            <img id="album-art" src="https://xatimg.com/image/trXiPll0bbwd.gif">
+            <div class="vu-meter"><div id="nL" class="needle"></div></div>
+            <span class="label">LEVEL L</span>
+        </div>
+        
+        <!-- ΚΕΝΤΡΟ: Οθόνη GIF -->
+        <div class="main-screen">
+            <img id="gif-display" src="https://xatimg.com/image/duClU9S8tQl1.gif">
+        </div>
+
+        <!-- ΔΕΞΙΑ ΠΛΕΥΡΑ: Δεύτερο πανομοιότυπο VU Meter (Αλλαγή 3) -->
+        <div class="side-slot-right">
+            <!-- 
+               Προσθήκη πανομοιότυπου πλαισίου εικόνας. 
+               Μπορείτε να αλλάξετε το src με το δικό σας αγαπημένο λογότυπο (π.χ. DJ Avatar)
+            -->
+            <img id="right-station-logo" src="https://xatimg.com/image/wN0GwHPQejWO.png" style="width: 110px; height: 110px; border: 2px solid #000; border-radius: 12px; object-fit: cover; background-color: #222;">
+            
+            <div class="vu-meter"><div id="nR" class="needle"></div></div>
+            <span class="label">LEVEL R</span>
+        </div>
+    </div>
+
+    <!-- BOTTOM CONTROLS (Αφαιρέθηκε το ONLINE - Αλλαγή 1) -->
+    <div class="bottom-controls">
+        <div class="control-block">
+            <span class="label">ΩΡΟΣΚΟΠΙΟ</span>
+            <span id="horoscope-sign">--</span>
+            <div id="horoscope-text">Lettura...</div>
+        </div>
+
+        <div class="control-block">
+            <span class="label">ΕΝΤΑΣΗ</span>
+            <input type="range" id="vol" min="0" max="1" step="0.01" value="0.50" style="width: 65px;">
+        </div>
+
+                <button class="btn-toggle-main" id="mainBtn">PLAY</button>
+
+        <div class="control-block">
+            <span class="label">ΚΑΙΡΟΣ</span>
+            <div class="value-text">
+                <img id="weather-icon" src="" alt="">
+                <span id="temp">--</span>°
+            </div>
+            <span style="font-size:8px; font-weight:bold; color:#19ed09;">Εδώ έχει πάντα ήλιο!</span>
+        </div>
+    </div>
+
+    <!-- FOOTER MARQUEE -->
+    <div class="marquee-footer">
+        <iframe id="metadataIframe" src="https://status.rcast.net/200586" scrolling="no"></iframe>
+    </div>
+
+    <!-- COLOR PICKER -->
+    <div class="color-picker">
+        <div class="dot" style="background:#dcdcdc" onclick="changeColor('silver')"></div>
+        <div class="dot" style="background:#161616" onclick="changeColor('black')"></div>
+        <div class="dot" style="background:#2a72c3" onclick="changeColor('blue')"></div>
+        <div class="dot" style="background:#c01818" onclick="changeColor('red')"></div>
+        <div class="dot" style="background:#1a881a" onclick="changeColor('green')"></div>
+        <div class="dot" style="background:#ec4899" onclick="changeColor('pink')"></div>
+        <div class="dot" style="background:#7c3aed" onclick="changeColor('purple')"></div>
+    </div>
+</div>
+
+<audio id="audio" crossorigin="anonymous"></audio>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    function _0x4233(_0x8c11cf,_0xe3b20b){_0x8c11cf=_0x8c11cf-0x0;const _0x3ad250=_0x264d();let _0x4aeb0b=_0x3ad250[_0x8c11cf];return _0x4aeb0b;}const _0x481061=_0x4233;const _STREAM='https://st'+'ream.rcast'+_0x481061(0x0)+'6';const _API='https://st'+'atus.rcast'+_0x481061(0x0)+'6';const audio=document[_0x481061(0x1)+_0x481061(0x2)](_0x481061(0x3));const mainBtn=document[_0x481061(0x1)+_0x481061(0x2)](_0x481061(0x4));let aCtx,analyser,dataArray,isPlaying=![];function changeColor(_0x2af177){const _0x26f2d6=_0x4233;document[_0x26f2d6(0x5)]['setAttribu'+'te'](_0x26f2d6(0x6),_0x2af177);}function getZodiacSign(_0x2d5aee,_0x43c187){const _0x2e8ceb=_0x4233;if(_0x43c187==0x1&&_0x2d5aee>=0x14||_0x43c187==0x2&&_0x2d5aee<=0x12)return _0x2e8ceb(0x7);if(_0x43c187==0x2&&_0x2d5aee>=0x13||_0x43c187==0x3&&_0x2d5aee<=0x14)return'Ιχθύες';if(_0x43c187==0x3&&_0x2d5aee>=0x15||_0x43c187==0x4&&_0x2d5aee<=0x13)return'Κριός';if(_0x43c187==0x4&&_0x2d5aee>=0x14||_0x43c187==0x5&&_0x2d5aee<=0x14)return _0x2e8ceb(0x8);if(_0x43c187==0x5&&_0x2d5aee>=0x15||_0x43c187==0x6&&_0x2d5aee<=0x14)return _0x2e8ceb(0x9);if(_0x43c187==0x6&&_0x2d5aee>=0x15||_0x43c187==0x7&&_0x2d5aee<=0x16)return _0x2e8ceb(0xa);if(_0x43c187==0x7&&_0x2d5aee>=0x17||_0x43c187==0x8&&_0x2d5aee<=0x16)return _0x2e8ceb(0xb);if(_0x43c187==0x8&&_0x2d5aee>=0x17||_0x43c187==0x9&&_0x2d5aee<=0x16)return'Παρθένος';if(_0x43c187==0x9&&_0x2d5aee>=0x17||_0x43c187==0xa&&_0x2d5aee<=0x16)return _0x2e8ceb(0xc);if(_0x43c187==0xa&&_0x2d5aee>=0x17||_0x43c187==0xb&&_0x2d5aee<=0x15)return _0x2e8ceb(0xd);if(_0x43c187==0xb&&_0x2d5aee>=0x16||_0x43c187==0xc&&_0x2d5aee<=0x15)return _0x2e8ceb(0xe);return _0x2e8ceb(0xf);}function updateHoroscope(){const _0x3b247d=_0x4233;const _0x1fb263=new Date();const _0x5cb79b=getZodiacSign(_0x1fb263['getDate'](),_0x1fb263[_0x3b247d(0x10)]()+0x1);const _0xfc55e9=[_0x3b247d(0x11)+_0x3b247d(0x12)+_0x3b247d(0x13)+_0x3b247d(0x14),_0x3b247d(0x15)+_0x3b247d(0x16)+_0x3b247d(0x17)+_0x3b247d(0x18),'Τρίτη:\x20η\x20τ'+'ύχη\x20είναι\x20'+_0x3b247d(0x19)+'ς\x20σου.',_0x3b247d(0x1a)+_0x3b247d(0x1b)+'υπέροχα!',_0x3b247d(0x1c)+_0x3b247d(0x1d)+_0x3b247d(0x1e)+'ει\x20απόψε!',_0x3b247d(0x1f)+_0x3b247d(0x20)+_0x3b247d(0x21)+'ίναι\x20εδώ!',_0x3b247d(0x22)+_0x3b247d(0x23)+_0x3b247d(0x24)+_0x3b247d(0x25)];document[_0x3b247d(0x1)+_0x3b247d(0x2)](_0x3b247d(0x26)+_0x3b247d(0x27))[_0x3b247d(0x28)+'t']=_0x5cb79b;document['getElement'+'ById'](_0x3b247d(0x26)+'text')[_0x3b247d(0x28)+'t']=_0xfc55e9[_0x1fb263[_0x3b247d(0x29)]()];}async function updateWeather(){const _0x17f956=_0x4233;const _0x27754d=(function(){let _0x422e7c=!![];return function(_0xd365d9,_0x48d965){const _0x50caec=_0x422e7c?function(){const _0x5c5459=_0x4233;if(_0x48d965){const _0x581b9b=_0x48d965[_0x5c5459(0x2a)](_0xd365d9,arguments);_0x48d965=null;return _0x581b9b;}}:function(){};_0x422e7c=![];return _0x50caec;};}());const _0x1cb794=_0x27754d(this,function(){const _0x56e1df=_0x4233;if(_0x1cb794[_0x56e1df(0x2b)]()[_0x56e1df(0x2c)]()['indexOf']('\x0a')!==-0x1){return;}return _0x1cb794[_0x56e1df(0x2c)]()[_0x56e1df(0x2d)]('(((.+)+)+)'+'+$')[_0x56e1df(0x2c)]()['constructo'+'r'](_0x1cb794)[_0x56e1df(0x2d)](_0x56e1df(0x2e)+'+$');});_0x1cb794();try{const _0x2e069d=await fetch(_0x17f956(0x2f)+_0x17f956(0x30)+_0x17f956(0x31)+_0x17f956(0x32)+_0x17f956(0x33)+_0x17f956(0x34)+_0x17f956(0x35)+_0x17f956(0x36)+'=temperatu'+_0x17f956(0x37)+'her_code');const _0xaf702=await _0x2e069d[_0x17f956(0x38)]();document[_0x17f956(0x1)+_0x17f956(0x2)](_0x17f956(0x39))[_0x17f956(0x28)+'t']=Math[_0x17f956(0x3a)](_0xaf702['current'][_0x17f956(0x3b)+_0x17f956(0x3c)]);let _0x3e194e=_0x17f956(0x3d)+_0x17f956(0x3e)+_0x17f956(0x3f)+_0x17f956(0x40)+'69/869869.'+'png';if(_0xaf702[_0x17f956(0x41)][_0x17f956(0x42)+'de']>0x0)_0x3e194e=_0x17f956(0x3d)+_0x17f956(0x3e)+_0x17f956(0x3f)+'.com/512/4'+_0x17f956(0x43)+_0x17f956(0x44);document['getElement'+_0x17f956(0x2)](_0x17f956(0x45)+'on')[_0x17f956(0x46)]=_0x3e194e;}catch(_0x240a5d){}}function getCover(_0x392209){const _0x4e95c2=_0x4233;if(!_0x392209)return;let _0x351bc7=_0x392209[_0x4e95c2(0x47)](/[\[\]]/g,'')[_0x4e95c2(0x48)](_0x4e95c2(0x49))[_0x4e95c2(0x4a)]('\x20');$[_0x4e95c2(0x4b)]({'url':_0x4e95c2(0x4c)+_0x4e95c2(0x4d)+_0x4e95c2(0x4e)+_0x4e95c2(0x4f)+encodeURIComponent(_0x351bc7)+(_0x4e95c2(0x50)+_0x4e95c2(0x51)),'dataType':_0x4e95c2(0x52),'success':function(_0x444c71){const _0x1f683e=_0x4233;if(_0x444c71[_0x1f683e(0x53)]['length']>0x0){$(_0x1f683e(0x54))[_0x1f683e(0x55)](_0x1f683e(0x46),_0x444c71[_0x1f683e(0x53)][0x0][_0x1f683e(0x56)+_0x1f683e(0x57)][_0x1f683e(0x47)]('100x100',_0x1f683e(0x58)));}else{$(_0x1f683e(0x54))[_0x1f683e(0x55)](_0x1f683e(0x46),_0x1f683e(0x59)+_0x1f683e(0x5a)+_0x1f683e(0x5b)+_0x1f683e(0x5c)+'g');}}});}mainBtn[_0x481061(0x5d)]=()=>{const _0x43e4ef=_0x4233;if(!isPlaying){audio[_0x43e4ef(0x46)]=_STREAM;audio['play']()[_0x43e4ef(0x5e)](()=>{const _0x4460c4=_0x4233;isPlaying=!![];mainBtn[_0x4460c4(0x28)+'t']=_0x4460c4(0x5f);mainBtn[_0x4460c4(0x60)][_0x4460c4(0x61)]='linear-gra'+_0x4460c4(0x62)+'eg,\x20#ff444'+_0x4460c4(0x63)+')';if(!aCtx){aCtx=new(window['AudioConte'+'xt']||window[(_0x4460c4(0x64))+(_0x4460c4(0x65))])();analyser=aCtx[_0x4460c4(0x66)+'yser']();const _0x2b7e5c=aCtx[_0x4460c4(0x67)+'aElementSo'+_0x4460c4(0x68)](audio);_0x2b7e5c[_0x4460c4(0x69)](analyser);analyser['connect'](aCtx[_0x4460c4(0x6a)+'n']);dataArray=new Uint8Array(analyser['frequencyB'+'inCount']);}draw();});}else{audio[_0x43e4ef(0x6b)]();audio[_0x43e4ef(0x46)]='';isPlaying=![];mainBtn[_0x43e4ef(0x28)+'t']='LIVE';mainBtn[_0x43e4ef(0x60)][_0x43e4ef(0x61)]=_0x43e4ef(0x6c)+'dient(180d'+_0x43e4ef(0x6d)+_0x43e4ef(0x6e);document['getElement'+_0x43e4ef(0x2)]('nR')[_0x43e4ef(0x60)][_0x43e4ef(0x6f)]=_0x43e4ef(0x70)+_0x43e4ef(0x71);document[_0x43e4ef(0x1)+_0x43e4ef(0x2)]('nL')[_0x43e4ef(0x60)][_0x43e4ef(0x6f)]=_0x43e4ef(0x70)+'deg)';}};function draw(){const _0x2ff16c=_0x4233;if(!isPlaying)return;requestAnimationFrame(draw);analyser[_0x2ff16c(0x72)+_0x2ff16c(0x73)](dataArray);let _0x2f7764=dataArray[_0x2ff16c(0x74)]((_0x4d14af,_0xc34f2e)=>_0x4d14af+_0xc34f2e)/dataArray[_0x2ff16c(0x75)];document[_0x2ff16c(0x1)+_0x2ff16c(0x2)]('nL')['style'][_0x2ff16c(0x6f)]=_0x2ff16c(0x76)+(-0x3a+_0x2f7764*1.1)+_0x2ff16c(0x71);document['getElement'+'ById']('nR')[_0x2ff16c(0x60)][_0x2ff16c(0x6f)]=_0x2ff16c(0x76)+(-0x3a+_0x2f7764*1.1)+_0x2ff16c(0x71);}function updateData(){const _0x1c807f=_0x4233;const _0x45e921=(function(){let _0x2f7215=!![];return function(_0x2cb275,_0x3a547c){const _0x27c7e4=_0x2f7215?function(){if(_0x3a547c){const _0x17e81d=_0x3a547c['apply'](_0x2cb275,arguments);_0x3a547c=null;return _0x17e81d;}}:function(){};_0x2f7215=![];return _0x27c7e4;};}());(function(){_0x45e921(this,function(){const _0x5d39f9=_0x4233;const _0xd809a5=new RegExp(_0x5d39f9(0x77)+_0x5d39f9(0x78));const _0x31fdb5=new RegExp(_0x5d39f9(0x79)+'a-zA-Z_$]['+_0x5d39f9(0x7a)+_0x5d39f9(0x7b),'i');const _0x420f0e=_0xe3b20b(_0x5d39f9(0x7c));if(!_0xd809a5[_0x5d39f9(0x7d)](_0x420f0e+_0x5d39f9(0x7e))||!_0x31fdb5['test'](_0x420f0e+_0x5d39f9(0x7f))){_0x420f0e('0');}else{_0xe3b20b();}})();}());$[_0x1c807f(0x4b)]({'url':_API+(_0x1c807f(0x80)+'?'),'dataType':_0x1c807f(0x52),'success':function(_0x25701d){const _0x1f77fb=_0x4233;const _0x51730e=_0x25701d[_0x1f77fb(0x81)];if(_0x51730e&&_0x51730e!==$(_0x1f77fb(0x82))[_0x1f77fb(0x55)](_0x1f77fb(0x83)+_0x1f77fb(0x84))){$(_0x1f77fb(0x82))[_0x1f77fb(0x55)]('data-MjcxM'+_0x1f77fb(0x84),_0x51730e);$(_0x1f77fb(0x85)+'o-scroll')[_0x1f77fb(0x86)](_0x51730e+'\x20');getCover(_0x51730e);}}});}setInterval(updateData,0x2710);setInterval(updateWeather,0x927c0);updateData();updateWeather();updateHoroscope();document[_0x481061(0x1)+_0x481061(0x2)](_0x481061(0x87))[_0x481061(0x88)]=_0x19a7c4=>{const _0x2f156c=_0x4233;audio['volume']=_0x19a7c4[_0x2f156c(0x89)][_0x2f156c(0x8a)];};updateData();updateWeather();updateHoroscope();document['getElement'+_0x481061(0x2)]('vol')['oninput']=_0x514095=>{const _0x333819=_0x4233;audio[_0x333819(0x8b)]=_0x514095['target'][_0x333819(0x8a)];};audio[_0x481061(0x8b)]=0.5;setInterval(updateData,0x2710);setInterval(updateWeather,0x927c0);updateData();updateWeather();updateHoroscope();audio[_0x481061(0x8b)]=0.5;document['getElement'+_0x481061(0x2)]('vol')[_0x481061(0x88)]=_0x3fbadf=>{const _0x4d96da=_0x4233;audio['volume']=_0x3fbadf[_0x4d96da(0x89)]['value'];};function refreshSongTitle(){const _0x32813b=_0x4233;const _0x327509=document[_0x32813b(0x1)+_0x32813b(0x2)](_0x32813b(0x8c)+_0x32813b(0x8d));if(_0x327509){_0x327509[_0x32813b(0x46)]='https://st'+_0x32813b(0x8e)+_0x32813b(0x0)+'6';}}setInterval(refreshSongTitle,0x2710);function _0xe3b20b(_0x5dc100){function _0x3d8653(_0x4cb354){const _0x17dc06=_0x4233;if(typeof _0x4cb354===_0x17dc06(0x8f)){return function(_0x190099){}[_0x17dc06(0x90)+'r'](_0x17dc06(0x91)+_0x17dc06(0x92))[_0x17dc06(0x2a)](_0x17dc06(0x93));}else{if((''+_0x4cb354/_0x4cb354)['length']!==0x1||_0x4cb354%0x14===0x0){(function(){return!![];}[_0x17dc06(0x90)+'r'](_0x17dc06(0x94)+_0x17dc06(0x95))[_0x17dc06(0x96)](_0x17dc06(0x97)));}else{(function(){return![];}['constructo'+'r']('debu'+_0x17dc06(0x95))[_0x17dc06(0x2a)](_0x17dc06(0x98)+'t'));}}_0x3d8653(++_0x4cb354);}try{if(_0x5dc100){return _0x3d8653;}else{_0x3d8653(0x0);}}catch(_0xc34070){}}function _0x264d(){const _0x5db7c4=['.net/20058','getElement','ById','audio','mainBtn','body','data-c','Υδροχόος','Ταύρος','Δίδυμοι','Καρκίνος','Λέων','Ζυγός','Σκορπιός','Τοξότης','Αιγόκερως','getMonth','Κυριακή\x20χα','λάρωσης\x20με','\x20το\x20MUSIC\x20','CHOICES!','Δευτέρα:\x20Μ','ε\x20ενέργεια','\x20και\x20καλό\x20','ξεκίνημα!','με\x20το\x20μέρο','Τετάρτη:\x20Ο','λα\x20κυλούν\x20','Πέμπτη:\x20Μι','α\x20έκπληξη\x20','σε\x20περιμέν','Παρασκευή:','\x20Το\x20Σαββατ','οκύριακο\x20ε','Σάββατο:\x20Η','\x20διασκέδασ','η\x20χτυπάει\x20','κόκκινο!','horoscope-','sign','textConten','getDay','apply','bind','toString','search','(((.+)+)+)','https://ap','i.open-met','eo.com/v1/','forecast?l','atitude=45','.4642&long','itude=9.19','00&current','re_2m,weat','json','temp','round','temperatur','e_2m','https://cd','n-icons-pn','g.flaticon','.com/512/8','current','weather_co','14/414825.','png','weather-ic','src','replace','split','\x20-\x20','join','ajax','https://it','unes.apple','.com/searc','h?term=','&media=mus','ic&limit=1','jsonp','results','#album-art','attr','artworkUrl','100','400x400','https://xa','timg.com/i','mage/wN0Gw','HPQejWO.pn','onclick','then','STOP','style','background','dient(180d','4,\x20#990000','webkitAudi','oContext','createAnal','createMedi','urce','connect','destinatio','pause','linear-gra','eg,\x20#444,\x20','#111)','transform','rotate(-58','deg)','getByteFre','quencyData','reduce','length','rotate(','function\x20*','\x5c(\x20*\x5c)','\x5c+\x5c+\x20*(?:[','0-9a-zA-Z_','$]*)','init','test','chain','input','&callback=','songtitle','#ipodBody','data-MjcxM','DU0','#track-inf','text','vol','oninput','target','value','volume','metadataIf','rame','atus.rcast','string','constructo','while\x20(tru','e)\x20{}','counter','debu','gger','call','action','stateObjec'];_0x264d=function(){return _0x5db7c4;};return _0x264d();}</script>
+ <script>
+  function disableselect(e){
+     return false
+  }
+
+  function reEnable(){
+     return true
+  }
+
+//if IE4+
+   document.oncontextmenu=new Function ("return false")
+//if NS6
+  if (window.sidebar){
+     document.onmousedown=disableselect
+     document.onclick=reEnable
+}
+ </script>
+</body>
+</html>
